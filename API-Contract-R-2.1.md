@@ -1,3 +1,5 @@
+# POS APIs
+
 **GET /printers**
 ----
   Returns all printers in the system.
@@ -6,7 +8,8 @@
 * **Data Params**  
   rest_id:102
 * **Headers**  
-  Content-Type: application/json  
+  Content-Type: application/json
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW  
 * **Success Response:**  
   status_code:**200**  
   **Content:**  
@@ -25,7 +28,8 @@
 * **URL Params**  
   none
 * **Headers**  
-  Content-Type: application/json  
+  Content-Type: application/json
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW   
 * **Data Params**  
 ```
   {
@@ -44,3 +48,29 @@
   printer_id: 3022
 }
 ```
+
+# Portal APIs
+**POST /printers**
+----
+  Creates a new Product and returns the new object.
+* **URL Params**  
+  None
+* **Data Params**  
+```
+  {
+    rest_id: 102
+    name: xerox_1017
+    ip_address: 10.1.150.93
+  }
+```
+* **Headers**  
+  Content-Type: application/json
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW   
+* **Success Response:**  
+* **status_code:** 200  
+  **Content:**  
+```
+{ 
+  printer_id:7045 
+}
+``` 
