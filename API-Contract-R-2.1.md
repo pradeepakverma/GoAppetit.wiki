@@ -9,6 +9,7 @@
   rest_id:102
 * **Headers**  
   Content-Type: application/json
+  
   auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW  
 * **Success Response:**  
   status_code:**200**  
@@ -29,6 +30,7 @@
   none
 * **Headers**  
   Content-Type: application/json
+  
   auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW   
 * **Data Params**  
 ```
@@ -52,7 +54,7 @@
 # Portal APIs
 **POST /printers**
 ----
-  Creates a new Product and returns the new object.
+  Adds a new printer and returns the new object.
 * **URL Params**  
   None
 * **Data Params**  
@@ -65,6 +67,7 @@
 ```
 * **Headers**  
   Content-Type: application/json
+  
   auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW   
 * **Success Response:**  
 * **status_code:** 200  
