@@ -77,3 +77,50 @@
   printer_id:7045 
 }
 ``` 
+
+**PATCH /printers/:id**
+----
+  Updates fields on the specified printer and returns the updated object.
+* **URL Params**  
+  *Required:* `id=[7045]`
+* **Data Params**  
+```
+  {
+    rest_id: 102
+    name: xerox_1017
+    ip_address: 10.1.150.94
+  }
+```
+* **Headers**  
+  Content-Type: application/json  
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW
+* **Success Response:** 
+* **status_code:** 200  
+  **Content:**  `{ printer_id=7045}`  
+* **Error Response:**  
+  * **status_code:** 404  
+  **Content:** `{ error : "Printer doesn't exist" }`  
+  OR  
+  * **status_code:** 401  
+  **Content:** `{ error : "You are unauthorized to make this request." }`
+
+**DELETE /printers/:id**
+----
+  Deletes the specified product.
+* **URL Params**  
+  *Required:* `id=[7045]`
+* **Data Params**  
+  None
+* **Headers**  
+  Content-Type: application/json  
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW
+* **Success Response:**  
+  * **status_code:** 204
+* **Error Response:**  
+  * **status_code:** 404  
+  **Content:** `{ error : "Printer doesn't exist" }`  
+  OR  
+  * **status_code:** 401  
+  **Content:** `{error : "You are unauthorized to make this request." }`
