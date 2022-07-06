@@ -2,7 +2,7 @@
 
 **GET /printers**
 ----
-  Returns all printers in the system.
+  Returns all printers in the restaurant.
 * **URL Params**  
   None
 * **Data Params**  
@@ -124,3 +124,111 @@
   OR  
   * **status_code:** 401  
   **Content:** `{error : "You are unauthorized to make this request." }`
+
+**POST /terminals**
+----
+  Adds a new terminal and returns the new object.
+* **URL Params**  
+  None
+* **Data Params**  
+```
+  {
+    rest_id: 102
+    device_name: pax_terminal_1017
+    device_seq_no: 2102121
+    device_type_id:4
+    monoris_terminal_id:159
+  }
+```
+* **Headers**  
+  Content-Type: application/json
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW   
+* **Success Response:**  
+* **status_code:** 200  
+  **Content:**  
+```
+{ 
+  device_id: 1074
+}
+``` 
+
+**PATCH /terminals/:id**
+----
+  Updates fields on the specified terminal and returns the updated object.
+* **URL Params**  
+  *Required:* `id=[1074]`
+* **Data Params**  
+```
+  {
+    rest_id: 102
+    device_name: pax_terminal_1018
+    device_seq_no: 2102121
+    device_type_id:4
+    monoris_terminal_id:161
+  }
+```
+* **Headers**  
+  Content-Type: application/json  
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW
+* **Success Response:** 
+* **status_code:** 200  
+  **Content:**  `{ device_id=1074}`  
+* **Error Response:**  
+  * **status_code:** 404  
+  **Content:** `{ error : "Terminal doesn't exist" }`  
+  OR  
+  * **status_code:** 401  
+  **Content:** `{ error : "You are unauthorized to make this request." }`
+
+**DELETE /printers/:id**
+----
+  Deletes the specified product.
+* **URL Params**  
+  *Required:* `id=[1074]`
+* **Data Params**  
+  None
+* **Headers**  
+  Content-Type: application/json  
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW
+* **Success Response:**  
+  * **status_code:** 204
+* **Error Response:**  
+  * **status_code:** 404  
+  **Content:** `{ error : "Terminal doesn't exist" }`  
+  OR  
+  * **status_code:** 401  
+  **Content:** `{error : "You are unauthorized to make this request." }`
+
+**GET /terminals**
+----
+  Returns all terminals in the system for a restaurant.
+* **URL Params**  
+  None
+* **Data Params**  
+  rest_id:102
+* **Headers**  
+  Content-Type: application/json
+  
+  auth_token: czZCaGRSa3F0MzpnWDFmQmF0M2JW  
+* **Success Response:**  
+  status_code:**200**  
+  **Content:**  
+```
+{
+  terminals: [
+              {
+                device_name: pax_terminal_1017
+                device_seq_no: 2102121
+                monoris_terminal_id:161'
+              },
+              {
+                device_name: pax_terminal_1018
+                device_seq_no: 2102122
+                monoris_terminal_id:162'
+              }
+         ]
+}
+```
